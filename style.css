@@ -1,0 +1,301 @@
+/* --------------------------------------------------
+   GLOBAL PAGE STYLES
+-------------------------------------------------- */
+
+/* Blurred background image */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+
+    display: flex;            /* enable flex layout */
+    flex-direction: column;   /* vertical stacking */
+    min-height: 100vh;        /* full viewport height */
+
+    position: relative;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("poster.jpg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(25px);
+    transform: scale(1.1);
+    z-index: -1;
+}
+
+
+/* --------------------------------------------------
+   HEADER
+-------------------------------------------------- */
+
+header {
+    padding: 0px 0 20px 0;
+}
+
+/* Blue header strip */
+
+.header-strip {
+    background: #0068ca;
+    color: white;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 8px 0;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 14px;
+}
+
+
+
+.logo {
+    width: 200px;
+    border-radius: 10px;
+}
+
+
+/* --------------------------------------------------
+   INFO SECTION: poster left + text right
+-------------------------------------------------- */
+
+#info-block {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 900px;
+    margin: 50px auto;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.side-poster {
+    width: 250px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.info-text {
+    flex: 1;
+    text-align: left;
+}
+
+.info-text h1 {
+    margin-top: 0;
+    font-size: 32px;
+}
+/* --------------------------------------------------
+   LINKS + TRAILER BUTTON ROW
+-------------------------------------------------- */
+
+/* Container that holds links on the left and trailer button on the right */
+.links-and-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+/* Links list */
+.info-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.info-links li {
+    display: inline-block;
+    margin-right: 15px;
+}
+
+/* Yellow movie links */
+.info-links a {
+    color: #ffd700;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.info-links a:hover {
+    text-decoration: underline;
+}
+
+/* Trailer button */
+.trailer-button {
+    padding: 10px 20px;
+    background: #ffd700;
+    color: black;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.trailer-button:hover {
+    background: #ffea80;
+}
+
+
+/* --------------------------------------------------
+   RATINGS SECTION
+-------------------------------------------------- */
+
+#ratings {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.45);
+    color: white;
+}
+
+#ratings h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.rating-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.rating-list li {
+    display: inline-block;
+    margin: 0 20px;
+    font-size: 18px;
+}
+
+
+/* --------------------------------------------------
+   TRAILER MODAL (CSS-ONLY)
+-------------------------------------------------- */
+
+/* Hidden checkbox controlling modal visibility */
+#trailer-toggle {
+    display: none;
+}
+
+/* Trailer open button */
+.trailer-button {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #ffd700;
+    color: black;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.trailer-button:hover {
+    background: #ffea80;
+}
+
+/* Modal container */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    opacity: 0;
+}
+
+/* Modal dark blurred background */
+.modal-bg {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+}
+
+/* Modal content box */
+.modal-content {
+    position: relative;
+    background: #111;
+    padding: 20px;
+    border-radius: 12px;
+    z-index: 11;
+    transform: scale(0.9);
+    opacity: 0;
+}
+
+/* Close (X) button */
+.close-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #ffd700;
+    color: black;
+    font-size: 32px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 35px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Show modal when checkbox is checked */
+#trailer-toggle:checked ~ .modal {
+    display: flex;
+    animation: modalFadeIn 0.3s ease-out forwards;
+}
+
+/* Animate modal content */
+#trailer-toggle:checked ~ .modal .modal-content {
+    animation: modalZoomIn 0.3s 0.05s ease-out forwards;
+}
+
+/* Background fade-in animation */
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Zoom-in animation for content */
+@keyframes modalZoomIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+/* --------------------------------------------------
+   FOOTER
+-------------------------------------------------- */
+
+footer {
+    background: rgba(0, 0, 0, 0.7);
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: auto; /* pushes footer to the bottom */
+    color: white;
+    font-size: 14px;
+}
+
+footer a {
+    color: #ffd700;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}

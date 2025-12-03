@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Filmen - Reklamsida</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-strip">
+        <div class="marquee">
+            <span>Premiär hos Filmbolaget    /</span>
+            <span>Premiär hos Filmbolaget    /</span>
+            <span>Premiär hos Filmbolaget    /</span>
+            <span>Premiär hos Filmbolaget    /</span>
+            <span>Premiär hos Filmbolaget    /</span>
+            <span>Premiär hos Filmbolaget    /</span>
+            <span>Premiär hos Filmbolaget    /</span>
+            <span>Premiär hos Filmbolaget    /</span>
+            <span>Premiär hos Filmbolaget    /</span>
+        </div>
+    </div>
+</div>
+
+
+    <!-- INFORMATION -->
+  
+    <section id="info-block">
+    <img src="poster.jpg" alt="Filmposter" class="side-poster">
+
+    <div class="info-text">
+        <h1>The Highwaymen</h1>
+
+        <p><strong>Premiär:</strong> 2019 </p>
+        <p><strong>Regi:</strong> John Lee Hancock</p>
+
+        <p><strong>Skådespelare:</strong> 
+            Kevin Costner, Woody Harrelson, John Carroll Lynch
+        </p>
+
+        <p>
+            The untold true story of the legendary detectives who brought down Bonnie and Clyde.
+        </p>
+        <h3>länkar</h3>
+
+<div class="links-and-button">
+    <ul class="info-links">
+        <li><a href="https://www.imdb.com/title/tt1860242">IMDb</a></li>
+        <li><a href="https://www.imdb.com/video/vi3060775449">Officiell Trailer</a></li>
+        <li><a href="https://www.netflix.com/se-en/title/80200571">Officiell Hemsida</a></li>
+    </ul>
+
+    <label for="trailer-toggle" class="trailer-button">
+        Visa trailer
+    </label>
+</div>
+    
+</section>
+<section id="ratings">
+    <ul class="rating-list">
+        <li>IMDb: ★ 7.0 / 10</li>
+        <li>Rotten Tomatoes: 🍅 58%</li>
+        <li>Metacritic: 🟡 54 / 100</li>
+    </ul>
+</section>
+
+ </header>
+ <section id="trailer-section">
+
+    <input type="checkbox" id="trailer-toggle">
+    <div class="modal">
+        <label for="trailer-toggle" class="modal-bg"></label>
+
+        <div class="modal-content">
+            <label for="trailer-toggle" class="close-btn">×</label>
+
+            <iframe id="trailer-frame"  width="560" height="315" src="https://www.youtube.com/embed/aH6vC-BBKOc?si=m1BJbuxHJHs8Tajq"
+            title="YouTube video player" frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+    </div>
+</section>
+
+    <!-- FOOTER -->
+    <footer>
+    <p>
+        Developed by Leonid Poliakov for 
+        <a href="https://filmbolaget.se" target="_blank">Filmbolaget.se</a> 
+        © <span id="year"></span>
+    </p>
+</footer>
+
+<script>
+    // current year 
+    document.getElementById("year").textContent = new Date().getFullYear();
+    // reload frame when it closed to prevent playing vide when modal window is closed.
+    const checkbox = document.getElementById("trailer-toggle");
+    const iframe = document.getElementById("trailer-frame");
+    const originalSrc = iframe.src;
+
+    // When modal closes → stop video
+    checkbox.addEventListener("change", function () {
+        if (!this.checked) {
+            iframe.src = "";           // unload
+            setTimeout(() => {
+                iframe.src = originalSrc; // reload
+            }, 50);
+        }
+    });
+</script>
+
+</body>
+
+</html>
